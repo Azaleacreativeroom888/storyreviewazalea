@@ -197,6 +197,25 @@
     }
     .see-more:hover{background:#fce4ec}
 
+    /* ===== AWARD LINK BOX ===== */
+    .link-box{
+      display:flex;align-items:center;gap:14px;text-decoration:none;
+      background:linear-gradient(135deg,rgba(255,251,235,.97),rgba(255,243,196,.97));
+      border:2px solid #e0a800;border-radius:18px;
+      padding:1.05rem 1.25rem;margin:-1rem 0 2.5rem;
+      transition:transform .18s,box-shadow .18s;
+    }
+    .link-box:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(160,120,0,.22)}
+    .link-box-icon{
+      font-size:26px;width:50px;height:50px;border-radius:14px;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#ffe9a8,#ffd45e);
+    }
+    .link-box-title{display:block;font-size:16px;font-weight:600;color:#7a5200}
+    .link-box-desc{display:block;font-size:12.5px;color:#8a7440;margin-top:2px;line-height:1.6}
+    .link-box-arrow{margin-left:auto;font-size:22px;color:#e0a800;transition:transform .18s}
+    .link-box:hover .link-box-arrow{transform:translateX(3px)}
+
     footer{
       text-align:center;padding:1.2rem;font-size:12px;color:#ad1457;
       border-top:1px solid #f8bbd0;background:rgba(255,255,255,0.7);
@@ -224,7 +243,7 @@
     <div class="hero">
       <div class="hero-ornament">est. 2026</div>
       <h1>📝 書評・作品レビューサイト</h1>
-      <p>映画・アニメ・小説・漫画・ドラマなど、出会った作品の書評やレビューを綴る個人的な備忘録です。ネタバレを含みますので、ご了承の上お楽しみください。基本的に面白くないって感想でも見る時期が変われば面白く感じるときがあるかもしれないと思ってる。</p>
+      <p>映画・アニメ・小説・漫画・ドラマなど、出会った作品の書評やレビューを綴る個人的な備忘録です。ネタバレを含みますので、ご了承の上お楽しみください。</p>
       <div class="hero-divider"></div>
     </div>
 
@@ -261,6 +280,16 @@
       </a>
 
     </div>
+
+    <!-- ===== AWARD LINK BOX ===== -->
+    <a class="link-box" href="awards2026.html">
+      <div class="link-box-icon">🏆</div>
+      <div>
+        <span class="link-box-title">2026年 作品アワード</span>
+        <span class="link-box-desc">面白かった作品に賞を贈る企画。結果は年末に発表します</span>
+      </div>
+      <span class="link-box-arrow">›</span>
+    </a>
 
     <!-- ===== TOP5 RANKING ===== -->
     <div class="section-head"><span class="emoji">🔥</span>最新トップ5</div>
