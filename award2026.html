@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年 作品アワード | 作品レビューサイト</title>
+    <meta name="description" content="2026年に観た・読んだ作品の中から、面白かった作品に賞を贈る企画。小説・映画・アニメ・漫画・ドラマなど部門別の書評・レビューまとめ。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0;}
+
+      html { scroll-behavior: smooth;}
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto;}
+      }
+
+      /* body の行間・文字サイズは指定しない（ほかのページのヘッダーと同じ見た目にするため） */
+      body {
+        font-family: "メイリオ", "Hiragino Kaku Gothic ProN", sans-serif;
+        background-image: repeating-conic-gradient(#fff 0% 25%, #fce4ec 0% 50%);
+        background-size: 40px 40px;
+        background-attachment: fixed;
+        color: #222;
+        min-height: 100vh;
+        overflow-x: clip;
+      }
+
+    /* ===== HEADER（ほかのページと同じ） ===== */
+    header {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f48fb1;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #c2185b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 13px;
+      text-decoration: none;
+      color: #ad1457;
+      background: #fce4ec;
+      border: 1px solid #f48fb1;
+      padding: 5px 14px;
+      border-radius: 20px;
+      transition: background .15s, color .15s;
+      white-space: nowrap;
+    }
+
+    nav a:hover { background: #f48fb1; color: #fff; }
+    nav a.active { background: #e91e63; color: #fff; border-color: #e91e63; }
+
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid #e91e63;
+        outline-offset: 2px;
+      }
+
+      /* ===== MAIN ===== */
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 1.75rem 1.25rem 3rem;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      /* ===== PAGE HEADER ===== */
+      .page-header {
+        background: rgba(255,255,255,0.9);
+        border-radius: 18px;
+        border: 1px solid #f48fb1;
+        padding: 1.35rem 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .page-header h1 {
+        font-size: 1.6rem;
+        color: #c2185b;
+        margin-bottom:.45rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        line-height: 1.4;
+      }
+
+      .page-header p {
+        font-size: 15px;
+        color: #555;
+        line-height: 1.8;
+      }
+
+      /* ===== STATS / PROGRESS BAR ===== */
+      .award-bar {
+        background: rgba(255,255,255,0.9);
+        border: 1px solid #f48fb1;
+        border-radius: 16px;
+        padding:.9rem 1.1rem;
+        margin-bottom: 1rem;
+        font-size: 15px;
+        color: #ad1457;
+      }
+
+      .award-stats {
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+      .award-stats strong { font-size: 1.15rem; color: #c2185b;}
+      .award-stats .sep { color: #f48fb1; margin: 0 .35em; }
+
+      .btn {
+        background: #e91e63;
+        color: #fff;
+        border: none;
+        border-radius: 20px;
+        padding: 8px 20px;
+        min-height: 40px;
+        font-family: inherit;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background .15s;
+      }
+      .btn:hover { background: #c2185b;}
+      .btn:disabled { background: #f48fb1; cursor: default;}
+
+      .btn-outline {
+        background: rgba(255,255,255,0.9);
+        color: #ad1457;
+        border: 1px solid #f48fb1;
+      }
+      .btn-outline:hover { background: #fce4ec; color: #ad1457;}
+
+      /* 受賞が3部門以上になったときの警告 */
+      .win-warn {
+        display: none;
+        font-size: 14.5px;
+        font-weight: bold;
+        color: #b71c1c;
+        background: #ffebee;
+        border: 1px solid #e57373;
+        border-radius: 12px;
+        padding:.7rem 1rem;
+        margin-bottom: 1rem;
+        line-height: 1.7;
+      }
+
+      /* ===== 受賞作一覧（受賞作が入ると自動で表示される） ===== */
+      .winner-list {
+        display: none;
+        background: rgba(255,251,235,0.95);
+        border: 2px solid #e0a800;
+        border-radius: 16px;
+        padding: 1rem 1.2rem;
+        margin-bottom: 1rem;
+      }
+      .winner-list.show { display: block;}
+
+      .winner-list-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom:.6rem;
+      }
+      .winner-list-head h2 {
+        font-size: 1.15rem;
+        color: #7a5200;
+      }
+      .winner-list .btn { font-size: 14px; padding: 6px 16px; min-height: 38px;}
+
+      .winner-list ul { list-style: none;}
+      .winner-list li {
+        font-size: 15px;
+        line-height: 1.8;
+        padding:.3rem 0;
+        border-top: 1px dashed #e8cf8a;
+        overflow-wrap: anywhere;
+      }
+      .winner-list li:first-child { border-top: none;}
+      .winner-list .dept { color: #ad1457;}
+      .winner-list .work { font-weight: bold; color: #5a3d00;}
+
+      /* ===== 部門目次チップ ===== */
+      .toc {
+        background: rgba(255,255,255,0.9);
+        border: 1px solid #f48fb1;
+        border-radius: 16px;
+        padding:.9rem 1.1rem 1rem;
+        margin-bottom: 1.75rem;
+      }
+      .toc-label {
+        font-size: 14px;
+        font-weight: bold;
+        color: #c2185b;
+        margin-bottom:.55rem;
+      }
+      .toc-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .toc-chip {
+        font-family: inherit;
+        font-size: 14px;
+        color: #ad1457;
+        background: #fff;
+        border: 1px solid #f48fb1;
+        border-radius: 20px;
+        padding: 6px 14px;
+        min-height: 38px;
+        cursor: pointer;
+        transition: background .15s, color .15s;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+      .toc-chip:hover { background: #fce4ec;}
+      .toc-chip.has-winner {
+        background: linear-gradient(135deg, #ffe9a8, #ffd45e);
+        border-color: #e0a800;
+        color: #5a3d00;
+        font-weight: bold;
+      }
+
+      /* ===== SECTION HEADING ===== */
+      .section-head {
+        font-size: 1.15rem;
+        font-weight: bold;
+        color: #c2185b;
+        margin: 1.9rem 0 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-left: 4px;
+        line-height: 1.5;
+      }
+      .section-head::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, #f48fb1, transparent);
+      }
+
+      /* ===== AWARD CARDS ===== */
+      .award-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .award-card {
+        background: rgba(255,255,255,0.93);
+        border: 1px solid #f48fb1;
+        border-radius: 16px;
+        padding: 1.15rem 1.2rem 1.1rem;
+        scroll-margin-top: 90px;
+      }
+      @media (max-width: 600px) {
+        .award-card { scroll-margin-top: 130px;}
+      }
+
+      .award-card.grand {
+        border: 2px solid #e0a800;
+        background: rgba(255,251,235,0.95);
+      }
+
+      /* ===== リボン見出し ===== */
+      .award-title {
+        --fold: #8e0e44;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing:.05em;
+        line-height: 1.45;
+        color: #fff;
+        text-shadow: 0 2px 2px rgba(0,0,0,.3);
+        background: linear-gradient(135deg, #d81b60, #f06292);
+        outline: 1px dashed rgba(255,255,255,.75);
+        outline-offset: -5px;
+        padding: 12px 24px;
+        margin: 0 calc(-1.2rem - 19px) 1.25rem;
+        box-shadow: 0 4px 10px rgba(194,24,91,.35);
+        overflow-wrap: anywhere;
+      }
+      .award-title::before,
+      .award-title::after {
+        content: '';
+        position: absolute;
+        bottom: -14px;
+        width: 0;
+        height: 0;
+        border-top: 14px solid var(--fold);
+      }
+      .award-title::before { left: 0; border-left: 18px solid transparent;}
+      .award-title::after { right: 0; border-right: 18px solid transparent;}
+
+      /* 年間グランプリは金のリボン（さらに大きく） */
+      .award-card.grand .award-title {
+        --fold: #a87e00;
+        font-size: 23px;
+        padding: 15px 24px;
+        color: #5a3d00;
+        text-shadow: 0 1px 0 rgba(255,255,255,.45);
+        background: linear-gradient(135deg, #e0a800, #ffd45e);
+        outline-color: rgba(90,61,0,.55);
+        box-shadow: 0 5px 12px rgba(160,120,0,.4);
+      }
+
+      .award-status {
+        margin-left: auto;
+        font-size: 12.5px;
+        font-weight: normal;
+        letter-spacing: 0;
+        color: #fff;
+        text-shadow: none;
+        background: rgba(255,255,255,.22);
+        border: 1px solid rgba(255,255,255,.6);
+        border-radius: 20px;
+        padding: 2px 11px;
+        white-space: nowrap;
+      }
+      .award-card.grand .award-status {
+        color: #5a3d00;
+        background: rgba(255,255,255,.35);
+        border-color: rgba(90,61,0,.4);
+      }
+      .award-card.has-winner .award-status {
+        color: #7a5200;
+        background: #ffe9a8;
+        border-color: #e0a800;
+        font-weight: bold;
+      }
+
+      /* 候補数・特別賞の注記（自動生成） */
+      .candidate-count {
+        font-size: 13.5px;
+        color: #ad1457;
+        text-align: right;
+        margin: -.55rem 0 .6rem;
+      }
+      .special-note {
+        font-size: 13px;
+        color: #777;
+        text-align: center;
+        margin-top:.6rem;
+        line-height: 1.7;
+      }
+
+      .nominees {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .nominee {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px 8px;
+        width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
+        background: #fff;
+        border: 1px solid #f8bbd0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "メイリオ", sans-serif;
+        font-size: clamp(19px, 5vw, 20px);
+        font-weight: 700;
+        line-height: 1.55;
+        color: #333;
+      }
+
+      .nominee a {
+        color: #c2185b;
+        font-weight: bold;
+        text-decoration: underline dotted #f48fb1 2px;
+        text-underline-offset: 3px;
+      }
+      .nominee a:hover { color: #e91e63;}
+
+      /* タグ・バッジ・一言は本文の書体のまま */
+      .nominee-tag,
+      .nominee-badge,
+      .nominee-note {
+        font-family: "メイリオ", "Hiragino Kaku Gothic ProN", sans-serif;
+      }
+
+      .nominee-tag {
+        font-size: 12px;
+        font-weight: normal;
+        color: #ad1457;
+        background: #fce4ec;
+        border-radius: 6px;
+        padding: 1px 7px;
+        white-space: nowrap;
+      }
+
+      /* 複数部門ノミネートの金バッジ（自動生成） */
+      .nominee-badge {
+        font-size: 12px;
+        font-weight: normal;
+        color: #7a5200;
+        background: linear-gradient(135deg, #fff3c4, #ffe9a8);
+        border: 1px solid #e0a800;
+        border-radius: 20px;
+        padding: 1px 9px;
+        white-space: nowrap;
+      }
+
+      /* ノミネート理由の一言（任意） */
+      .nominee-note {
+        flex-basis: 100%;
+        font-size: 13.5px;
+        font-weight: normal;
+        color: #666;
+        line-height: 1.7;
+      }
+
+      /* 受賞作が入った部門の見た目（そのまま表示） */
+      .award-card.has-winner .nominee:not(.is-winner) {
+        opacity:.5;
+        font-size: 17px;
+        padding: 8px 14px;
+      }
+      .award-card.has-winner .nominee.is-winner {
+        opacity: 1;
+        background: linear-gradient(135deg, #fff8dc, #ffe9a8);
+        border: 2px solid #e0a800;
+        color: #5a3d00;
+        font-size: clamp(24px, 6.4vw, 28px);
+        font-weight: 800;
+        letter-spacing:.02em;
+        line-height: 1.5;
+        -webkit-text-stroke:.45px #5a3d00;
+        padding: 18px 16px;
+      }
+      .award-card.has-winner .nominee.is-winner::before,
+      .award-card.has-winner .nominee.is-winner::after { content: '🏆'; -webkit-text-stroke: 0;}
+      .award-card.has-winner .nominee.is-winner .nominee-badge { display: none;}
+      .award-card.has-winner .nominee.is-winner .nominee-tag,
+      .award-card.has-winner .nominee.is-winner .nominee-note { -webkit-text-stroke: 0;}
+
+      .winner-comment {
+        display: none;
+        margin-top:.85rem;
+        font-size: 15px;
+        color: #444;
+        line-height: 1.85;
+        background: #fffaf0;
+        border-left: 3px solid #e0a800;
+        border-radius: 6px;
+        padding:.65rem 1rem;
+      }
+      .award-card.has-winner .winner-comment:not(:empty) { display: block;}
+
+      .comment-head {
+        display: block;
+        font-size: 13.5px;
+        font-weight: bold;
+        color: #ad1457;
+        letter-spacing:.12em;
+        margin-bottom:.25rem;
+      }
+
+      .award-empty {
+        font-size: 14px;
+        color: #ad1457;
+        background: rgba(252,228,236,0.7);
+        border: 1px dashed #f48fb1;
+        border-radius: 10px;
+        padding:.65rem 1rem;
+        text-align: center;
+      }
+
+      /* ===== BACK LINK ===== */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        gap: 6px;
+        margin-top: 2.25rem;
+        color: #e91e63;
+        text-decoration: none;
+        font-size: 15px;
+        background: rgba(255,255,255,0.85);
+        border: 1px solid #f48fb1;
+        padding: 8px 18px;
+        border-radius: 20px;
+        transition: background .15s;
+      }
+      .back-link:hover { background: #fce4ec;}
+
+      /* ===== FOOTER ===== */
+      footer {
+        text-align: center;
+        padding: 1.1rem;
+        font-size: 13.5px;
+        color: #ad1457;
+        border-top: 1px solid #f8bbd0;
+        background: rgba(255,255,255,0.7);
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <a class="logo" href="index.html">⭐ 作品レビューサイト</a>
+      <nav>
+        <ul>
+          <li><a href="ranking2026.html">ランキング</a></li>
+          <li><a href="blog.html">ブログ</a></li>
+          <li><a href="otaku.html">ALL TIME BEST</a></li>
+          <li><a href="contact.html">リンク</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+
+      <div class="page-header">
+        <h1>🏆 2026年 作品アワード</h1>
+        <p>2026年に観た・読んだ作品の中から、面白かった作品に賞を贈る企画です。ひとつの作品が受賞できるのは最大2部門までです。結果は年末に発表します。</p>
+      </div>
+
+      <!-- 統計は自動で数えて表示されます（手書き不要） -->
+      <div class="award-bar">
+        <p class="award-stats" id="awardStats">全<strong>17</strong>部門<span class="sep">／</span>ノミネート延べ<strong>30</strong>件（24作品）<span class="sep">／</span>最多ノミネート：十角館の殺人（3部門）</p>
+      </div>
+      <p class="win-warn" id="winLimitWarn"></p>
+
+      <!-- 受賞作が入った部門が、ここに自動で一覧表示されます -->
+      <section class="winner-list" id="winnerList" aria-live="polite">
+        <div class="winner-list-head">
+          <h2>🏆 受賞作一覧</h2>
+          <button class="btn btn-outline" id="copyWinners" type="button">一覧をコピー</button>
+        </div>
+        <ul id="winnerListItems"></ul>
+      </section>
+
+      <!-- 部門目次（自動生成） -->
+      <nav class="toc" id="toc" aria-label="部門目次" hidden>
+        <p class="toc-label">📑 部門目次（タップでその部門へ）</p>
+        <div class="toc-chips" id="tocChips"></div>
+      </nav>
+
+      <!--
+
+      1. 受賞させたい作品の <li class="nominee"> を <li class="nominee is-winner"> に書き換える
+      2. そのカードの <p class="winner-comment"></p> の中に、受賞理由を書く
+      （「授賞理由」の見出しは自動で付きます）
+      3. 受賞作はそのまま金色で大きく表示されます
+      4. 1つの作品が受賞できるのは2部門まで。3部門以上になると、ページの上に警告が出る（年間グランプリも1部門に数える）
+
+
+      <li class="nominee">作品名</li> の行をコピーして足す、または行ごと消す
+      ※1つの賞のノミネートは2作品までです。
+      ジャンルのタグを付けたいとき：
+      <li class="nominee">作品名 <span class="nominee-tag">小説</span></li>
+
+
+      一言を付けると、作品名の下に小さく表示されます：
+      <li class="nominee">作品名 <span class="nominee-note">候補に選んだ理由を一言で</span></li>
+      レビュー記事へリンクしたいときは、作品名を a タグで囲みます：
+      <li class="nominee"><a href="記事のURL">作品名</a></li>
+      タグ・一言・リンクは組み合わせてもOKです。
+
+
+      ・上部の統計（部門数・ノミネート件数・最多ノミネート）
+      ・複数部門にノミネートされた作品への「○部門ノミネート」金バッジ
+      ・部門目次のチップ（受賞作が入った部門は金色になります）
+      ・各カードの「候補 ○作品」表示
+      ・受賞作が入ると表示される「受賞作一覧」とコピーボタン
+      -->
+
+      <!-- ===== 最高賞 ===== -->
+      <div class="section-head">🌟 最高賞</div>
+      <div class="award-list">
+
+        <section class="award-card grand">
+          <h3 class="award-title">👑 年間グランプリ</h3>
+          <ul class="nominees">
+            <li class="nominee">十角館の殺人</li>
+            <li class="nominee">閃光のハサウェイ　キルケーの魔女</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+      </div>
+
+      <!-- ===== ジャンル部門（媒体は問わない） ===== -->
+      <div class="section-head">🎭 ジャンル部門（小説でも映画でも漫画でもOK）</div>
+      <div class="award-list">
+
+        <section class="award-card">
+          <h3 class="award-title">🔍 ミステリー賞</h3>
+          <ul class="nominees">
+            <li class="nominee">十角館の殺人 <span class="nominee-tag">小説</span></li>
+            <li class="nominee">The Only Murders In The Building <span class="nominee-tag">ドラマ</span></li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">🚀 SF賞</h3>
+          <ul class="nominees">
+            <li class="nominee">新世界より <span class="nominee-tag">小説</span></li>
+            <li class="nominee">横浜SF <span class="nominee-tag">ライトノベル</span></li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">💗 ラブストーリー賞</h3>
+          <ul class="nominees">
+            <li class="nominee">本日は、お日柄もよく <span class="nominee-tag">小説</span></li>
+            <li class="nominee">めぞん一刻 <span class="nominee-tag">漫画</span></li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">💼 お仕事賞</h3>
+          <ul class="nominees">
+            <li class="nominee">本日は、お日柄もよく <span class="nominee-tag">小説</span></li>
+            <li class="nominee">見上げてごらん <span class="nominee-tag">映画</span></li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+      </div>
+
+      <!-- ===== 媒体部門 ===== -->
+      <div class="section-head">📚 媒体部門</div>
+      <div class="award-list">
+
+        <section class="award-card">
+          <h3 class="award-title">📖 小説賞</h3>
+          <ul class="nominees">
+            <li class="nominee">十角館の殺人</li>
+            <li class="nominee">新世界より</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">✨ ライトノベル賞</h3>
+          <ul class="nominees">
+            <li class="nominee">無職転生</li>
+            <li class="nominee">本好きの下剋上〜司書になるためには手段を選んでいられません〜</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">📰 ノンフィクション賞</h3>
+          <ul class="nominees">
+            <li class="nominee">ボツ 『少年ジャンプ』伝説の編集長の“嫌われる”仕事術</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">📺 アニメ賞（アニメ映画を含む）</h3>
+          <ul class="nominees">
+            <li class="nominee">閃光のハサウェイ　キルケーの魔女</li>
+            <li class="nominee">さよならララ</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">🎬 映画賞</h3>
+          <ul class="nominees">
+            <li class="nominee">晩春</li>
+            <li class="nominee">アンタッチャブル</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">📡 ドラマ賞</h3>
+          <ul class="nominees">
+            <li class="nominee">The Only Murders In The Building</li>
+            <li class="nominee">季節のない街</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">🖋️ 漫画賞</h3>
+          <ul class="nominees">
+            <li class="nominee">チェンソーマン</li>
+            <li class="nominee">東京喰種</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">🎮 ゲーム賞</h3>
+          <ul class="nominees">
+            <li class="nominee">ぽこあポケモン</li>
+            <li class="nominee">鬼武者</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">🧸 児童賞</h3>
+          <ul class="nominees">
+            <li class="nominee">パンどろぼう <span class="nominee-tag">絵本</span></li>
+            <li class="nominee">ぽこあポケモン <span class="nominee-tag">ゲーム</span></li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">🌍 外国語賞（原語で読んだ・観た作品）</h3>
+          <ul class="nominees">
+            <li class="nominee">アルジャーノンに花束を</li>
+            <li class="nominee">不思議の国の数学者</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+          <h3 class="award-title">🎁 その他賞（舞台・歌舞伎・リアリティーショーなど）</h3>
+          <ul class="nominees">
+            <li class="nominee">ハリーポッターと呪いの子 <span class="nominee-tag">舞台</span></li>
+            <li class="nominee">エリザベート <span class="nominee-tag">宝塚</span></li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+        <section class="award-card">
+            <h3 class="award-title">🔮 来年流行るで賞</h3>
+            <ul class="nominees">
+              <li class="nominee">大人大戦</li>
+              <li class="nominee">The Only Murders In The Building</li>
+            </ul>
+            <p class="winner-comment"></p>
+        </section>
+
+      </div>
+
+      <!-- ===== 番外 ===== -->
+      <div class="section-head">🥀 番外</div>
+      <div class="award-list">
+
+        <section class="award-card">
+          <!-- 名前を変えたいときは、ここの「ワースト賞」を書き換える（例：期待とのギャップ賞） -->
+          <h3 class="award-title">🥀 ワースト賞</h3>
+          <ul class="nominees">
+            <li class="nominee">テンパル</li>
+            <li class="nominee">シビル・ウォー/キャプテン・アメリカ</li>
+          </ul>
+          <p class="winner-comment"></p>
+        </section>
+
+      </div>
+
+      <a class="back-link" href="index.html">← トップページに戻る</a>
+
+    </main>
+
+    <footer>
+      <p>© レビューサイト</p>
+    </footer>
+
+    <script>
+      (function () {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.award-card'));
+        var reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* 作品名を取り出す（タグ・バッジ・一言を除く） */
+        function workName(li) {
+          var clone = li.cloneNode(true);
+          clone.querySelectorAll('.nominee-tag,.nominee-badge,.nominee-note')
+          .forEach(function (el) { el.remove();});
+          return clone.textContent.replace(/\s+/g, ' ').trim();
+        }
+        /* 同一作品の判定用キー（括弧書きも除く） */
+        function workKey(li) {
+          return workName(li).replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
+        }
+        function deptName(card) {
+          var title = card.querySelector('.award-title');
+          var text = '';
+          title.childNodes.forEach(function (node) {
+            if (node.nodeType === 3) text += node.textContent;
+          });
+          return text.replace(/\s+/g, ' ').trim();
+        }
+
+        /* ===== ノミネート数を数える ===== */
+        var nomineeCount = {}; /* 作品キー -> ノミネート部門数 */
+        var nomineeLabel = {}; /* 作品キー -> 表示名 */
+        var totalNominees = 0;
+        cards.forEach(function (card) {
+          var seenInCard = {};
+          card.querySelectorAll('.nominee').forEach(function (li) {
+            totalNominees++;
+            var key = workKey(li);
+            if (!nomineeLabel[key]) nomineeLabel[key] = workName(li).replace(/（[^）]*）/g, '').trim();
+            if (!seenInCard[key]) {
+              seenInCard[key] = true;
+              nomineeCount[key] = (nomineeCount[key] || 0) + 1;
+            }
+          });
+        });
+        var uniqueWorks = Object.keys(nomineeCount).length;
+        var maxCount = 0;
+        Object.keys(nomineeCount).forEach(function (k) {
+          if (nomineeCount[k] > maxCount) maxCount = nomineeCount[k];
+        });
+        var topWorks = Object.keys(nomineeCount).filter(function (k) {
+          return nomineeCount[k] === maxCount;
+        });
+
+        /* ===== 上部の統計 ===== */
+        var statsHtml = '全<strong>' + cards.length + '</strong>部門' +
+        '<span class="sep">／</span>ノミネート延べ<strong>' + totalNominees + '</strong>件（' + uniqueWorks + '作品）';
+        if (maxCount >= 2) {
+          var names = topWorks.map(function (k) { return nomineeLabel[k];}).join('、');
+          statsHtml += '<span class="sep">／</span>最多ノミネート：' + names +
+          '（' + (topWorks.length > 1? '各': '') + maxCount + '部門）';
+        }
+        document.getElementById('awardStats').innerHTML = statsHtml;
+
+        /* ===== 複数部門ノミネートの金バッジ ===== */
+        cards.forEach(function (card) {
+          card.querySelectorAll('.nominee').forEach(function (li) {
+            var n = nomineeCount[workKey(li)] || 0;
+            if (n >= 2) {
+              var badge = document.createElement('span');
+              badge.className = 'nominee-badge';
+              badge.textContent = n + '部門ノミネート';
+              var note = li.querySelector('.nominee-note');
+              if (note) li.insertBefore(badge, note);
+              else li.appendChild(badge);
+            }
+          });
+        });
+
+        /* ===== 各カードの準備 ===== */
+        var tocChips = document.getElementById('tocChips');
+
+        cards.forEach(function (card, index) {
+          var title = card.querySelector('.award-title');
+          var winner = card.querySelector('.nominee.is-winner');
+          var empty = card.querySelector('.award-empty');
+          var nominees = card.querySelectorAll('.nominee');
+
+          if (empty && nominees.length > 0) empty.style.display = 'none';
+
+          /* 候補数の表示 */
+          var count = document.createElement('p');
+          count.className = 'candidate-count';
+          count.textContent = '候補 ' + nominees.length + '作品';
+          title.parentNode.insertBefore(count, title.nextSibling);
+
+          /* 候補1作品の部門への控えめな注記 */
+          if (nominees.length === 1) {
+            var note = document.createElement('p');
+            note.className = 'special-note';
+            note.textContent = '※候補が1作品のため、特別賞として発表する形もおすすめです。';
+            var comment = card.querySelector('.winner-comment');
+            card.insertBefore(note, comment);
+          }
+
+          /* 受賞コメントに「授賞理由」の見出しを付ける */
+          var commentEl = card.querySelector('.winner-comment');
+          if (commentEl && commentEl.textContent.trim()!== '') {
+            var head = document.createElement('span');
+            head.className = 'comment-head';
+            head.textContent = '授賞理由';
+            commentEl.insertBefore(head, commentEl.firstChild);
+          }
+
+          /* 状態ピル（受賞作が入った部門だけ表示） */
+          var status = document.createElement('span');
+          status.className = 'award-status';
+          if (winner) title.appendChild(status);
+          card._status = status;
+
+          /* 目次チップ */
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'toc-chip';
+          chip.textContent = deptName(card);
+          chip.addEventListener('click', function () {
+            card.scrollIntoView({ behavior: reduceMotion? 'auto': 'smooth', block: 'start'});
+          });
+          tocChips.appendChild(chip);
+          card._chip = chip;
+          card._index = index;
+
+          if (!winner) {
+            return;
+          }
+
+          /* 受賞作はそのまま表示する */
+          card.classList.add('has-winner');
+          status.textContent = '受賞作決定';
+          chip.classList.add('has-winner');
+          card._winnerName = workName(winner);
+        });
+
+        document.getElementById('toc').hidden = false;
+
+        /* ===== 受賞作一覧（受賞作が入った部門をそのまま表示） ===== */
+        var winnerList = document.getElementById('winnerList');
+        var winnerListItems = document.getElementById('winnerListItems');
+
+        function winnerCards() {
+          return cards.filter(function (c) { return c._winnerName;});
+        }
+
+        winnerCards().forEach(function (card) {
+          var li = document.createElement('li');
+          var dept = document.createElement('span');
+          dept.className = 'dept';
+          dept.textContent = deptName(card) + '：';
+          var work = document.createElement('span');
+          work.className = 'work';
+          work.textContent = card._winnerName;
+          li.appendChild(dept);
+          li.appendChild(work);
+          winnerListItems.appendChild(li);
+        });
+        winnerList.classList.toggle('show', winnerCards().length > 0);
+
+        /* ===== 受賞作一覧のコピー ===== */
+        var copyBtn = document.getElementById('copyWinners');
+        copyBtn.addEventListener('click', function () {
+          var lines = ['🏆 2026年 作品アワード 受賞作一覧'];
+          winnerCards().forEach(function (card) {
+            lines.push('・' + deptName(card) + '：' + card._winnerName);
+          });
+          var text = lines.join('\n');
+          function done() {
+            copyBtn.textContent = 'コピーしました ✓';
+            setTimeout(function () { copyBtn.textContent = '一覧をコピー';}, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
+          } else {
+            fallbackCopy(text);
+            done();
+          }
+        });
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy');} catch (e) { /* コピーできない環境では何もしない */}
+          document.body.removeChild(ta);
+        }
+
+        /* ===== 1つの作品が受賞できるのは2部門まで ===== */
+        var wins = {};
+        var winLabel = {};
+        document.querySelectorAll('.nominee.is-winner').forEach(function (li) {
+          var key = workKey(li);
+          wins[key] = (wins[key] || 0) + 1;
+          winLabel[key] = workName(li).replace(/（[^）]*）/g, '').trim();
+        });
+        var over = Object.keys(wins).filter(function (k) { return wins[k] > 2;});
+        if (over.length) {
+          var warn = document.getElementById('winLimitWarn');
+          warn.textContent = '⚠️ 受賞が3部門以上になっている作品があります：' +
+          over.map(function (k) { return winLabel[k];}).join('、');
+          warn.style.display = 'block';
+        }
+
+      })();
+    </script>
+
+  </body>
+</html>
