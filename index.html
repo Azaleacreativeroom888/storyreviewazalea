@@ -50,6 +50,7 @@
 
     /* ===== HEADER ===== */
     header{
+      font-family:"メイリオ","Hiragino Kaku Gothic ProN",sans-serif;
       background:rgba(255,255,255,0.88);
       backdrop-filter:blur(10px);
       -webkit-backdrop-filter:blur(10px);
@@ -57,21 +58,20 @@
       padding:1rem 1.5rem;
       display:flex;align-items:center;justify-content:space-between;
       flex-wrap:wrap;gap:.75rem;
-      position:sticky;top:0;z-index:10;
+      position:sticky;top:0;z-index:100;
     }
     .logo{
-      font-family:'Poppins',sans-serif;
-      font-size:1.15rem;font-weight:600;color:#c2185b;
-      text-decoration:none;display:flex;align-items:center;gap:6px;
-      letter-spacing:.02em;
+      font-size:1.15rem;font-weight:bold;color:#c2185b;
+      text-decoration:none;display:flex;align-items:center;gap:8px;
     }
     nav ul{list-style:none;display:flex;gap:.5rem;flex-wrap:wrap}
     nav a{
       font-size:13px;text-decoration:none;color:#ad1457;background:#fce4ec;
       border:1px solid #f48fb1;padding:5px 14px;border-radius:20px;
-      transition:background .15s,color .15s;
+      transition:background .15s,color .15s;white-space:nowrap;
     }
     nav a:hover{background:#f48fb1;color:#fff}
+    nav a.active{background:#e91e63;color:#fff;border-color:#e91e63}
 
     main{max-width:720px;margin:0 auto;padding:2rem 1.25rem 1rem}
 
@@ -239,7 +239,7 @@
     <a class="logo" href="index.html">⭐ 作品レビューサイト</a>
     <nav>
       <ul>
-        <li><a href="ranking2026.html">ランキング</a></li>
+        <li><a href="ranking.html">ランキング</a></li>
         <li><a href="blog.html">ブログ</a></li>
         <li><a href="otaku.html">ALL TIME BEST</a></li>
         <li><a href="contact.html">リンク</a></li>
@@ -261,7 +261,7 @@
     <p class="section-label">Explore</p>
     <div class="explore-grid">
 
-      <a class="explore-card" href="ranking2026.html">
+      <a class="explore-card" href="ranking.html">
         <div class="explore-icon">🏆</div>
         <h3>2026年のランキング</h3>
         <p>今年観た・読んだ作品をランキング形式で記録。年末に最終順位が決まります。</p>
