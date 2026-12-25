@@ -3,251 +3,237 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>過去ログ置き場 | 作品レビューサイト</title>
-  <meta name="description" content="作品レビューサイトの過去ログ置き場。ブログ・ランキング・アワードの過去分をまとめて読めるページ。">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta name="google-site-verification" content="0c3XVY1lM5VqZHuWOtfF5lbEjrFSJyUmFg2IcGc7eSo" />
+  <title>書評・作品レビューサイト｜映画・アニメ・小説・漫画の感想ブログ</title>
+  <meta name="description" content="映画・アニメ・小説・漫画・ドラマなど、観た作品・読んだ作品の書評やレビューをまとめた個人ブログ。年間ランキング形式で感想を紹介しています。">
+  <meta name="keywords" content="書評, レビュー, 作品レビュー, 映画レビュー, アニメ感想, 小説レビュー, 漫画レビュー, おすすめ作品, ランキング">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://azaleacreativeroom888.github.io/storyreviewazalea/index.html">
 
-    body {
-      font-family: "メイリオ", "Hiragino Kaku Gothic ProN", sans-serif;
-      background-image: repeating-conic-gradient(#fff 0% 25%, #fce4ec 0% 50%);
-      background-size: 40px 40px;
-      background-attachment: fixed;
-      color: #222;
-      min-height: 100vh;
+  <!-- OGP / SNSシェア用 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="書評・作品レビューサイト｜映画・アニメ・小説・漫画の感想ブログ">
+  <meta property="og:description" content="映画・アニメ・小説・漫画・ドラマなど、観た作品・読んだ作品の書評やレビューをまとめた個人ブログ。年間ランキング形式で感想を紹介しています。">
+  <meta property="og:url" content="https://azaleacreativeroom888.github.io/storyreviewazalea/index.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="書評・作品レビューサイト">
+  <meta name="twitter:description" content="映画・アニメ・小説・漫画の書評とレビューをまとめた個人ブログ。">
+
+  <!-- 構造化データ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "書評・作品レビューサイト",
+    "description": "映画・アニメ・小説・漫画・ドラマの書評やレビューをまとめた個人ブログ。",
+    "inLanguage": "ja",
+    "url": "https://azaleacreativeroom888.github.io/storyreviewazalea/index.html"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Noto Serif JP','メイリオ',sans-serif;
+      color:#3a2a30;
+    }
+    .checker-bg{
+      background-image:repeating-conic-gradient(#fff 0% 25%,#fce4ec 0% 50%);
+      background-size:40px 40px;
+      min-height:100vh;
+      padding:0 0 2rem;
     }
 
     /* ===== HEADER ===== */
-    header {
-      background: rgba(255,255,255,0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid #f48fb1;
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .75rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    header{
+      background:rgba(255,255,255,0.88);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      border-bottom:1px solid #f48fb1;
+      padding:1rem 1.5rem;
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:.75rem;
+      position:sticky;top:0;z-index:10;
+    }
+    .logo{
+      font-family:'Poppins',sans-serif;
+      font-size:1.15rem;font-weight:600;color:#c2185b;
+      text-decoration:none;display:flex;align-items:center;gap:6px;
+      letter-spacing:.02em;
+    }
+    nav ul{list-style:none;display:flex;gap:.5rem;flex-wrap:wrap}
+    nav a{
+      font-size:13px;text-decoration:none;color:#ad1457;background:#fce4ec;
+      border:1px solid #f48fb1;padding:5px 14px;border-radius:20px;
+      transition:background .15s,color .15s;
+    }
+    nav a:hover{background:#f48fb1;color:#fff}
+
+    main{max-width:720px;margin:0 auto;padding:2rem 1.25rem 1rem}
+
+    /* ===== HERO ===== */
+    .hero{
+      text-align:center;
+      padding:1rem 1rem 2.25rem;
+      position:relative;
+    }
+    .hero-ornament{
+      font-size:11px;letter-spacing:.3em;color:#f48fb1;
+      text-transform:uppercase;margin-bottom:.6rem;
+      font-family:'Poppins',sans-serif;
+    }
+    .hero h1{
+      font-size:1.85rem;font-weight:600;color:#ad1457;
+      margin-bottom:.6rem;letter-spacing:.02em;
+      text-shadow:0 1px 0 rgba(255,255,255,.6);
+    }
+    .hero p{
+      font-size:13.5px;color:#9b6b7a;line-height:1.85;
+      max-width:480px;margin:0 auto;
+    }
+    .hero-divider{
+      width:70px;height:2px;margin:1.3rem auto 0;
+      background:linear-gradient(90deg,transparent,#e91e63,transparent);
     }
 
-    .logo {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: #c2185b;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
+    /* ===== EXPLORE CARDS ===== */
+    .section-label{
+      font-family:'Poppins',sans-serif;
+      font-size:11px;font-weight:600;letter-spacing:.12em;color:#c2185b;
+      text-transform:uppercase;margin-bottom:.9rem;
+      display:flex;align-items:center;gap:10px;
+    }
+    .section-label::after{
+      content:'';flex:1;height:1px;
+      background:linear-gradient(90deg,#f48fb1,transparent);
     }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: .5rem;
-      flex-wrap: wrap;
+    .explore-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;
+      margin-bottom:2.5rem;
     }
+    @media (max-width:480px){.explore-grid{grid-template-columns:1fr}}
 
-    nav a {
-      font-size: 13px;
-      text-decoration: none;
-      color: #ad1457;
-      background: #fce4ec;
-      border: 1px solid #f48fb1;
-      padding: 5px 14px;
-      border-radius: 20px;
-      transition: background .15s, color .15s;
-      white-space: nowrap;
+    .explore-card{
+      position:relative;
+      display:block;text-decoration:none;
+      background:rgba(255,255,255,0.92);
+      border:1px solid #f48fb1;
+      border-radius:18px;
+      padding:1.3rem 1.2rem 1.2rem;
+      overflow:hidden;
+      transition:transform .18s, box-shadow .18s;
     }
-
-    nav a:hover { background: #f48fb1; color: #fff; }
-    nav a.active { background: #e91e63; color: #fff; border-color: #e91e63; }
-
-    /* ===== MAIN ===== */
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 3rem;
+    .explore-card::before{
+      content:'';
+      position:absolute;top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,#e91e63,#f48fb1);
     }
-
-    /* ===== PAGE HEADER ===== */
-    .page-header {
-      background: rgba(255,255,255,0.9);
-      border-radius: 18px;
-      border: 1px solid #f48fb1;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1.5rem;
+    .explore-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 10px 24px rgba(233,30,99,.14);
     }
-
-    .page-header h1 {
-      font-size: 1.4rem;
-      color: #c2185b;
-      margin-bottom: .4rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .explore-icon{
+      width:42px;height:42px;border-radius:12px;
+      background:#fce4ec;
+      display:flex;align-items:center;justify-content:center;
+      font-size:20px;margin-bottom:.8rem;
     }
-
-    .page-header p {
-      font-size: 13px;
-      color: #888;
-      line-height: 1.7;
+    .explore-card h3{
+      font-size:15px;font-weight:600;color:#3a2a30;margin-bottom:.4rem;
     }
-
-    /* ===== ARCHIVE SECTIONS ===== */
-    .archive-section {
-      background: rgba(255,255,255,0.92);
-      border: 1px solid #f48fb1;
-      border-radius: 18px;
-      padding: 1.1rem 1.25rem 1.2rem;
-      margin-bottom: 1.25rem;
+    .explore-card p{
+      font-size:12px;color:#9b8088;line-height:1.65;
     }
-
-    .archive-head {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #c2185b;
-      margin-bottom: .25rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .explore-arrow{
+      position:absolute;bottom:1.1rem;right:1.2rem;
+      font-size:15px;color:#f48fb1;
+      transition:transform .18s,color .18s;
     }
+    .explore-card:hover .explore-arrow{transform:translateX(3px);color:#e91e63}
 
-    .archive-lead {
-      font-size: 12.5px;
-      color: #999;
-      line-height: 1.7;
-      margin-bottom: .85rem;
+    /* ===== RANKING ===== */
+    .section-head{
+      font-size:1.05rem;font-weight:600;color:#3a2a30;margin-bottom:1rem;
+      display:flex;align-items:center;gap:8px;
     }
+    .section-head .emoji{font-size:18px}
 
-    .count-pill {
-      font-size: 12px;
-      font-weight: normal;
-      color: #ad1457;
-      background: #fce4ec;
-      border: 1px solid #f48fb1;
-      border-radius: 20px;
-      padding: 2px 12px;
+    .ranking-list{display:flex;flex-direction:column;gap:10px;margin-bottom:.5rem}
+    .rank-item{
+      background:rgba(255,255,255,0.9);border-radius:14px;border:1px solid #f8bbd0;
+      padding:.95rem 1.1rem;display:flex;gap:12px;align-items:flex-start;
+      transition:transform .15s;
     }
-
-    .archive-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .rank-item:hover{transform:translateY(-2px)}
+    .rank-num{
+      min-width:30px;height:30px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Poppins',sans-serif;
+      font-size:13px;font-weight:600;flex-shrink:0;margin-top:1px;
     }
-
-    .archive-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      background: #fff;
-      border: 1px solid #f8bbd0;
-      border-radius: 14px;
-      padding: .75rem 1rem;
-      transition: transform .15s, box-shadow .15s, background .15s;
+    .rank-1{background:#e91e63;color:#fff}
+    .rank-2{background:#f06292;color:#fff}
+    .rank-3{background:#f48fb1;color:#fff}
+    .rank-other{background:#fce4ec;color:#ad1457}
+    .rank-body{flex:1}
+    .rank-title{font-size:14px;font-weight:600;color:#3a2a30;margin-bottom:.3rem}
+    .rank-tag{
+      font-size:10.5px;color:#ad1457;background:#fce4ec;
+      padding:1px 8px;border-radius:6px;margin-left:6px;vertical-align:middle;
+      font-weight:400;
     }
-    .archive-link:hover {
-      transform: translateY(-2px);
-      background: #fff8fb;
-      box-shadow: 0 4px 14px rgba(233,30,99,.1);
+    .rank-text{font-size:12.5px;color:#7a6068;line-height:1.7}
+
+    .see-more{
+      display:block;text-align:center;margin-top:1.2rem;
+      font-size:13px;color:#e91e63;text-decoration:none;
+      background:rgba(255,255,255,0.85);border:1px solid #f48fb1;
+      padding:.6rem;border-radius:20px;transition:background .15s;
     }
+    .see-more:hover{background:#fce4ec}
 
-    .archive-year {
-      flex-shrink: 0;
-      min-width: 58px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: bold;
-      color: #fff;
-      background: linear-gradient(135deg, #d81b60, #f06292);
-      border-radius: 20px;
-      padding: 3px 10px;
+    /* ===== AWARD LINK BOX ===== */
+    .link-box{
+      display:flex;align-items:center;gap:14px;text-decoration:none;
+      background:linear-gradient(135deg,rgba(255,251,235,.97),rgba(255,243,196,.97));
+      border:2px solid #e0a800;border-radius:18px;
+      padding:1.05rem 1.25rem;margin:0;
+      transition:transform .18s,box-shadow .18s;
     }
-
-    .archive-live {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: normal;
-      color: #7a5200;
-      background: #ffe9a8;
-      border: 1px solid #e0a800;
-      border-radius: 20px;
-      padding: 0 8px;
-      margin-left: 6px;
-      vertical-align: middle;
+    .link-box:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(160,120,0,.22)}
+    .link-box-icon{
+      font-size:26px;width:50px;height:50px;border-radius:14px;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#ffe9a8,#ffd45e);
     }
-
-    .archive-body { flex: 1; min-width: 0; }
-
-    .archive-name {
-      display: block;
-      font-size: 14.5px;
-      font-weight: bold;
-      color: #c2185b;
+    .link-box-title{display:block;font-size:16px;font-weight:600;color:#7a5200}
+    .link-box-desc{display:block;font-size:12.5px;color:#8a7440;margin-top:2px;line-height:1.6}
+    .link-box-arrow{margin-left:auto;font-size:22px;color:#e0a800;transition:transform .18s}
+    .link-box:hover .link-box-arrow{transform:translateX(3px)}
+    .link-boxes{display:flex;flex-direction:column;gap:12px;margin:-1rem 0 2.5rem}
+    .link-box.archive{
+      background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(252,228,236,.97));
+      border:2px solid #f48fb1;
     }
+    .link-box.archive:hover{box-shadow:0 10px 24px rgba(233,30,99,.16)}
+    .link-box.archive .link-box-icon{background:linear-gradient(135deg,#fce4ec,#f8bbd0)}
+    .link-box.archive .link-box-title{color:#ad1457}
+    .link-box.archive .link-box-desc{color:#9b6b7a}
+    .link-box.archive .link-box-arrow{color:#e91e63}
 
-    .archive-desc {
-      display: block;
-      font-size: 12px;
-      color: #999;
-      margin-top: 1px;
-      line-height: 1.6;
-    }
-
-    .archive-arrow {
-      margin-left: auto;
-      font-size: 18px;
-      color: #f48fb1;
-      flex-shrink: 0;
-      transition: transform .15s;
-    }
-    .archive-link:hover .archive-arrow { transform: translateX(3px); }
-
-    .empty-note {
-      display: none;
-      background: rgba(252,228,236,0.7);
-      border: 1px dashed #f48fb1;
-      border-radius: 12px;
-      padding: .8rem 1rem;
-      font-size: 12.5px;
-      color: #ad1457;
-      text-align: center;
-    }
-
-    /* ===== BACK LINK ===== */
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: .75rem;
-      color: #e91e63;
-      text-decoration: none;
-      font-size: 13px;
-      background: rgba(255,255,255,0.85);
-      border: 1px solid #f48fb1;
-      padding: 6px 16px;
-      border-radius: 20px;
-      transition: background .15s;
-    }
-    .back-link:hover { background: #fce4ec; }
-
-    /* ===== FOOTER ===== */
-    footer {
-      text-align: center;
-      padding: 1rem;
-      font-size: 12px;
-      color: #ad1457;
-      border-top: 1px solid #f8bbd0;
-      background: rgba(255,255,255,0.7);
+    footer{
+      text-align:center;padding:1.2rem;font-size:12px;color:#ad1457;
+      border-top:1px solid #f8bbd0;background:rgba(255,255,255,0.7);
     }
   </style>
 </head>
 <body>
+<div class="checker-bg">
 
   <header>
     <a class="logo" href="index.html">⭐ 作品レビューサイト</a>
@@ -263,114 +249,127 @@
 
   <main>
 
-    <div class="page-header">
-      <h1>📚 過去ログ置き場</h1>
-      <p>ブログ・ランキング・アワード・ノンフィクションの過去分をまとめています。年ごとのページが増えたら、ここに足していきます。</p>
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+      <div class="hero-ornament">est. 2026</div>
+      <h1>📝 書評・作品レビューサイト</h1>
+      <p>映画・アニメ・小説・漫画・ドラマなど、出会った作品の書評やレビューを綴る個人的な備忘録です。ネタバレを含みますので、ご了承の上お楽しみください。</p>
+      <div class="hero-divider"></div>
     </div>
 
-    <!--
-    【過去ログの足し方】
-    足したいセクションの <div class="archive-list"> の中に、次の1ブロックをコピーして貼ります。
-    新しい年のものを上に置くと、新しい順に並びます。
+    <!-- ===== EXPLORE ===== -->
+    <p class="section-label">Explore</p>
+    <div class="explore-grid">
 
-    <a class="archive-link" href="ファイル名.html">
-      <span class="archive-year">2027</span>
-      <span class="archive-body">
-        <span class="archive-name">タイトル</span>
-        <span class="archive-desc">ひとことの説明</span>
-      </span>
-      <span class="archive-arrow">›</span>
-    </a>
+      <a class="explore-card" href="ranking2026.html">
+        <div class="explore-icon">🏆</div>
+        <h3>2026年のランキング</h3>
+        <p>今年観た・読んだ作品をランキング形式で記録。年末に最終順位が決まります。</p>
+        <span class="explore-arrow">›</span>
+      </a>
 
-    各セクションの「○件」の数は、自動で数えて表示されます。
-    -->
+      <a class="explore-card" href="blog.html">
+        <div class="explore-icon">🗒️</div>
+        <h3>ブログ</h3>
+        <p>日々のちょっとした感想や気づきを綴る日記スタイルのコーナー。</p>
+        <span class="explore-arrow">›</span>
+      </a>
 
-    <!-- ===== ブログ ===== -->
-    <section class="archive-section">
-      <h2 class="archive-head">📝 ブログ <span class="count-pill"></span></h2>
-      <p class="archive-lead">日々の感想や気づきを書き留めた日記です。</p>
-      <div class="archive-list">
+      <a class="explore-card" href="otaku.html">
+        <div class="explore-icon">🎮</div>
+        <h3>ALL TIME BEST</h3>
+        <p>漫画・アニメ・映画・音楽など、これまで出会った大好きな作品たちの殿堂。</p>
+        <span class="explore-arrow">›</span>
+      </a>
 
-        <a class="archive-link" href="blog.html">
-          <span class="archive-year">2026</span>
-          <span class="archive-body">
-            <span class="archive-name">ブログ</span>
-            <span class="archive-desc">ちょっとした感想や気づきを綴った日記</span>
-          </span>
-          <span class="archive-arrow">›</span>
-        </a>
+      <a class="explore-card" href="contact.html">
+        <div class="explore-icon">🔗</div>
+        <h3>リンク</h3>
+        <p>各種SNS・掲載サイトのリンクと、お問い合わせフォームはこちら。</p>
+        <span class="explore-arrow">›</span>
+      </a>
 
+    </div>
+
+    <!-- ===== LINK BOXES ===== -->
+    <div class="link-boxes">
+
+      <a class="link-box" href="awards2026.html">
+        <div class="link-box-icon">🏆</div>
+        <div>
+          <span class="link-box-title">2026年 作品アワード</span>
+          <span class="link-box-desc">面白かった作品に賞を贈る企画。結果は年末に発表します</span>
+        </div>
+        <span class="link-box-arrow">›</span>
+      </a>
+
+      <a class="link-box archive" href="archive.html">
+        <div class="link-box-icon">📚</div>
+        <div>
+          <span class="link-box-title">過去ログ置き場</span>
+          <span class="link-box-desc">ブログ・ランキング・アワード・ノンフィクションの過去分をまとめています</span>
+        </div>
+        <span class="link-box-arrow">›</span>
+      </a>
+
+    </div>
+
+    <!-- ===== TOP5 RANKING ===== -->
+    <div class="section-head"><span class="emoji">🔥</span>最新トップ5</div>
+    <div class="ranking-list">
+
+      <div class="rank-item">
+        <div class="rank-num rank-1">1</div>
+        <div class="rank-body">
+          <div class="rank-title">十角館の殺人<span class="rank-tag">小説</span></div>
+          <div class="rank-text">ミステリー小説にハマったきっかけの小説。面白すぎる。</div>
+        </div>
       </div>
-      <p class="empty-note">まだ過去ログはありません。</p>
-    </section>
 
-    <!-- ===== ランキング ===== -->
-    <section class="archive-section">
-      <h2 class="archive-head">📊 ランキング <span class="count-pill"></span></h2>
-      <p class="archive-lead">年ごとに観た・読んだ作品をまとめたランキングです。</p>
-      <div class="archive-list">
-
-        <a class="archive-link" href="ranking2026.html">
-          <span class="archive-year">2026</span>
-          <span class="archive-body">
-            <span class="archive-name">2026年のランキング</span>
-            <span class="archive-desc">トップ10と、全レビュー一覧</span>
-          </span>
-          <span class="archive-arrow">›</span>
-        </a>
-
+      <div class="rank-item">
+        <div class="rank-num rank-2">2</div>
+        <div class="rank-body">
+          <div class="rank-title">閃光のハサウェイ キルケーの魔女<span class="rank-tag">アニメ映画</span></div>
+          <div class="rank-text">コンクリートの冷たい匂い、鉄の焼けた匂い。映像だけで温度と匂いが伝わってくるのがすごい。ファーストガンダムへの興味も引き立てる、最高の宣伝にもなっている作品。</div>
+        </div>
       </div>
-      <p class="empty-note">まだ過去ログはありません。</p>
-    </section>
 
-    <!-- ===== アワード ===== -->
-    <section class="archive-section">
-      <h2 class="archive-head">🏆 アワード <span class="count-pill"></span></h2>
-      <p class="archive-lead">面白かった作品に賞を贈る、年に一度の企画です。</p>
-      <div class="archive-list">
-
-        <a class="archive-link" href="awards2026.html">
-          <span class="archive-year">2026</span>
-          <span class="archive-body">
-            <span class="archive-name">2026年 作品アワード</span>
-            <span class="archive-desc">年間グランプリをはじめ、全部門の発表</span>
-          </span>
-          <span class="archive-arrow">›</span>
-        </a>
-
+      <div class="rank-item">
+        <div class="rank-num rank-3">3</div>
+        <div class="rank-body">
+          <div class="rank-title">WALL-E<span class="rank-tag">アニメ映画</span></div>
+          <div class="rank-text">ピクサーでナンバーワン。言葉を発せずとも感情が伝わる表現力がすごい。</div>
+        </div>
       </div>
-      <p class="empty-note">まだ過去ログはありません。</p>
-    </section>
 
-    <!-- ===== ノンフィクション ===== -->
-    <section class="archive-section">
-      <h2 class="archive-head">📘 ノンフィクション <span class="count-pill"></span></h2>
-      <p class="archive-lead">実用書・ビジネス書・新書など、読んで学ぶ本のレビューです。</p>
-      <div class="archive-list">
-
+      <div class="rank-item">
+        <div class="rank-num rank-other">4</div>
+        <div class="rank-body">
+          <div class="rank-title">マーダーズ・イン・ビルディング S6<span class="rank-tag">米国ドラマ</span></div>
+          <div class="rank-text">コメディミステリードラマ。クスッとなる脚本が最高。</div>
+        </div>
       </div>
-      <p class="empty-note">まだ過去ログはありません。</p>
-    </section>
 
-    <a class="back-link" href="index.html">← トップページに戻る</a>
+      <div class="rank-item">
+        <div class="rank-num rank-other">5</div>
+        <div class="rank-body">
+          <div class="rank-title">新世界より<span class="rank-tag">小説</span></div>
+          <div class="rank-text">中巻から「この本買ってよかった！」になる。下巻はページを捲る手が止まらない。</div>
+        </div>
+      </div>
+
+    </div>
+
+    <a class="see-more" href="ranking2026.html">ランキング全体を見る →</a>
+
+    <!-- FC2カウンター ここから -->
+    <script language="javascript" type="text/javascript" src="//counter1.fc2.com/counter.php?id=89515883"></script><noscript><img src="//counter1.fc2.com/counter_img.php?id=89515883" /></noscript>
+    <!-- FC2カウンター ここまで -->
 
   </main>
 
-  <footer>
-    <p>© レビューサイト</p>
-  </footer>
+  <footer>© レビューサイト</footer>
 
-  <script>
-  (function () {
-    document.querySelectorAll('.archive-section').forEach(function (section) {
-      var n = section.querySelectorAll('.archive-link').length;
-      var pill = section.querySelector('.count-pill');
-      if (pill) pill.textContent = n + '件';
-      var note = section.querySelector('.empty-note');
-      if (note && n === 0) note.style.display = 'block';
-    });
-  })();
-  </script>
-
+</div>
 </body>
 </html>
