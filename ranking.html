@@ -602,6 +602,7 @@
       var s = tag.textContent;
       if (s.indexOf('アニメ') !== -1) counts.anime++;
       else if (s.indexOf('漫画') !== -1) counts.manga++;
+      else if (s.indexOf('ボイスドラマ') !== -1) counts.other++;
       else if (s.indexOf('ドラマ') !== -1) counts.drama++;
       else if (s.indexOf('映画') !== -1) counts.movie++;
       else if (s.indexOf('小説') !== -1 || s.indexOf('ラノベ') !== -1 || s.indexOf('ライトノベル') !== -1) counts.novel++;
